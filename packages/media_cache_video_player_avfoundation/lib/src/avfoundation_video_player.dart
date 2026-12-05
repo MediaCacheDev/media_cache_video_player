@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:media_cache_video_player/platform.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'video_player_instance_messages.g.dart';
@@ -17,8 +18,10 @@ VideoPlayerInstanceApi _productionApiProvider(int playerId) {
 }
 
 /// An iOS implementation of [VideoPlayerPlatform] that uses the
-/// Pigeon-generated [VideoPlayerApi].
-class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform {
+/// Pigeon-generated [VideoPlayerApi], and plays `CachedVideoPlayerController`s
+/// through their cache.
+class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform
+    implements MediaCacheVideoPlayerPlatform {
   /// Creates a new AVFoundation-based video player implementation instance.
   MediaCacheAVFoundationVideoPlayer({
     @visibleForTesting AVFoundationVideoPlayerApi? pluginApi,
@@ -63,7 +66,9 @@ class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform {
 
   @override
   Future<int?> createWithOptions(VideoCreationOptions options) async {
-    final DataSource dataSource = options.dataSource;
+    final MediaCachePlayerClaim claim = MediaCachePlayerTickets.claim(options.dataSource);
+    final DataSource dataSource = claim.dataSource;
+    final MediaCacheStreamConfig? stream = claim.stream;
     final VideoViewType viewType = options.viewType;
 
     String? uri;
@@ -90,7 +95,15 @@ class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform {
     if (uri == null) {
       throw ArgumentError('Unable to construct a video asset from $options');
     }
-    final pigeonCreationOptions = CreationOptions(uri: uri, httpHeaders: dataSource.httpHeaders);
+    final pigeonCreationOptions = CreationOptions(
+      uri: uri,
+      httpHeaders: dataSource.httpHeaders,
+      cachePtr: stream?.cachePtr,
+      downloadMode: stream?.downloadMode,
+      cacheStrategy: stream?.cacheStrategy,
+      streamOptionsJson: stream?.streamOptionsJson,
+      videoEvictionMode: stream?.videoEvictionMode,
+    );
 
     final int playerId;
     final VideoPlayerViewState state;

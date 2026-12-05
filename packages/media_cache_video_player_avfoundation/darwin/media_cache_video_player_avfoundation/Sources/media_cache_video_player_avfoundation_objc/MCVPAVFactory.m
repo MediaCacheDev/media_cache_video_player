@@ -51,10 +51,6 @@
 
 #pragma mark -
 
-@interface MCVPDefaultAVPlayerItem : NSObject <MCVPAVPlayerItem>
-@property(nonatomic, readwrite) AVPlayerItem *playerItem;
-@end
-
 @implementation MCVPDefaultAVPlayerItem
 - (instancetype)initWithPlayerItem:(AVPlayerItem *)playerItem {
   self = [super init];

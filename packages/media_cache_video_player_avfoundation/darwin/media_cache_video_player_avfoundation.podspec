@@ -4,24 +4,25 @@
 Pod::Spec.new do |s|
   s.name             = 'media_cache_video_player_avfoundation'
   s.version          = '0.0.1'
-  s.summary          = 'Flutter Video Player'
+  s.summary          = 'video_player_avfoundation, streaming through media-cache'
   s.description      = <<-DESC
-A Flutter plugin for playing back video on a Widget surface.
+The iOS implementation of video_player used by media_cache_video_player.
 Downloaded by pub (not CocoaPods).
                        DESC
-  s.homepage         = 'https://github.com/flutter/packages'
+  s.homepage         = 'https://mediacache.dev'
   s.license          = { :type => 'BSD', :file => '../LICENSE' }
-  s.author           = { 'Flutter Dev Team' => 'flutter-dev@googlegroups.com' }
-  s.source           = { :http => 'https://github.com/flutter/packages/tree/main/packages/video_player/media_cache_video_player_avfoundation' }
-  s.documentation_url = 'https://pub.dev/packages/video_player'
+  s.author           = { 'Daniel Kasprowicz' => '9932671+danielkpl2@users.noreply.github.com' }
+  s.source           = { :http => 'https://github.com/MediaCacheDev/media_cache_video_player/tree/main/packages/media_cache_video_player_avfoundation' }
+  s.documentation_url = 'https://pub.dev/packages/media_cache_video_player'
   s.source_files = 'media_cache_video_player_avfoundation/Sources/media_cache_video_player_avfoundation{,_objc}/**/*.{h,m,swift}'
   s.ios.source_files = 'media_cache_video_player_avfoundation/Sources/media_cache_video_player_avfoundation_ios/*'
-  s.osx.source_files = 'media_cache_video_player_avfoundation/Sources/media_cache_video_player_avfoundation_macos/*'
   s.public_header_files = 'media_cache_video_player_avfoundation/Sources/media_cache_video_player_avfoundation_objc/include/**/*.h'
   s.ios.dependency 'Flutter'
-  s.osx.dependency 'FlutterMacOS'
-  s.ios.deployment_target = '13.0'
-  s.osx.deployment_target = '10.15'
+  s.dependency 'MediaCacheKit', '>= 1.0.0', '< 2.0'
+  s.ios.deployment_target = '15.0'
+  # MediaCacheKit and CMediaCache are static xcframeworks, which CocoaPods won't link into a
+  # dynamic framework under Flutter's default use_frameworks!.
+  s.static_framework = true
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.swift_version = '5.0'
   s.xcconfig = {

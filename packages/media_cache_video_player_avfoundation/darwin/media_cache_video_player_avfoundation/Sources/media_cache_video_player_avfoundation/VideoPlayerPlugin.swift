@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import AVFoundation
+import MediaCacheKit
 
 #if os(iOS)
   import Flutter
@@ -69,6 +70,8 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
   private let assetProvider: MCVPAssetProvider
   private var nextPlayerIdentifier: Int64 = 1
   var playersByIdentifier: [Int64: MCVPVideoPlayer] = [:]
+  // Releases what a cached player item holds, by player, run when the player is disposed.
+  private var cacheReleasesByIdentifier: [Int64: () -> Void] = [:]
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     let instance = VideoPlayerPlugin(registrar: registrar)
@@ -137,6 +140,11 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
       player.disposeWithError(&error)
     }
     playersByIdentifier.removeAll()
+    // onDisposed was cleared above, so it won't run these.
+    for release in cacheReleasesByIdentifier.values {
+      release()
+    }
+    cacheReleasesByIdentifier.removeAll()
     #if os(iOS)
       let messenger = registrar.messenger()
     #else
@@ -164,13 +172,13 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
   }
 
   func createPlatformViewPlayer(options params: CreationOptions) throws -> Int64 {
-    let item = try playerItem(with: params)
+    let (item, cacheRelease) = try playerItem(with: params)
     let player = MCVPVideoPlayer(playerItem: item, avFactory: avFactory, viewProvider: viewProvider)
-    return configurePlayer(player, extraDisposeHandler: nil)
+    return configurePlayer(player, cacheRelease: cacheRelease, extraDisposeHandler: nil)
   }
 
   func createTexturePlayer(options creationOptions: CreationOptions) throws -> TexturePlayerIds {
-    let item = try playerItem(with: creationOptions)
+    let (item, cacheRelease) = try playerItem(with: creationOptions)
     let frameUpdater = MCVPFrameUpdater(registry: textureRegistry)
     let displayLink = displayLinkFactory.displayLink(with: viewProvider) {
       frameUpdater.displayLinkFired()
@@ -187,7 +195,7 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
     let textureId = textureRegistry.register(player)
     player.setTextureIdentifier(textureId)
 
-    let playerId = configurePlayer(player) { [weak self] in
+    let playerId = configurePlayer(player, cacheRelease: cacheRelease) { [weak self] in
       self?.textureRegistry.unregisterTexture(textureId)
     }
 
@@ -243,11 +251,13 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
 
   private func configurePlayer(
     _ player: MCVPVideoPlayer,
+    cacheRelease: (() -> Void)?,
     extraDisposeHandler: (() -> Void)?
   ) -> Int64 {
     let playerId = nextPlayerIdentifier
     nextPlayerIdentifier += 1
     playersByIdentifier[playerId] = player
+    cacheReleasesByIdentifier[playerId] = cacheRelease
 
     let channelSuffix = "\(playerId)"
     // Set up the player-specific API handler, and its onDispose unregistration.
@@ -258,6 +268,7 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
       SetUpMCVPVideoPlayerInstanceApiWithSuffix(strongSelf.binaryMessenger, nil, channelSuffix)
       extraDisposeHandler?()
       strongSelf.playersByIdentifier.removeValue(forKey: playerId)
+      strongSelf.cacheReleasesByIdentifier.removeValue(forKey: playerId)?()
     }
 
     // Set up the event channel.
@@ -270,14 +281,62 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
     return playerId
   }
 
-  private func playerItem(with options: CreationOptions) throws -> MCVPAVPlayerItem {
-    let headers = options.httpHeaders
-    let itemOptions = headers.isEmpty ? nil : ["AVURLAssetHTTPHeaderFieldsKey": headers]
+  /// Returns the player item for `options`, and what releases its cache resources, if it plays
+  /// through a cache.
+  private func playerItem(with options: CreationOptions) throws -> (
+    MCVPAVPlayerItem, (() -> Void)?
+  ) {
     guard let url = URL(string: options.uri) else {
       throw PigeonError(code: "video_player", message: "Invalid URI", details: nil)
     }
+    if let cachePtr = options.cachePtr, cachePtr != 0 {
+      return cachedPlayerItem(url: url, cachePtr: cachePtr, options: options)
+    }
+    let headers = options.httpHeaders
+    let itemOptions = headers.isEmpty ? nil : ["AVURLAssetHTTPHeaderFieldsKey": headers]
     let asset = avFactory.urlAsset(with: url, options: itemOptions)
-    return avFactory.playerItem(with: asset)
+    return (avFactory.playerItem(with: asset), nil)
+  }
+
+  /// A player item that streams through the cache at `cachePtr`, which the media_cache plugin
+  /// owns: progressive files through the resource loader, HLS through the local proxy.
+  private func cachedPlayerItem(url: URL, cachePtr: Int64, options: CreationOptions) -> (
+    MCVPAVPlayerItem, (() -> Void)?
+  ) {
+    guard let handle = UnsafeMutableRawPointer(bitPattern: Int(cachePtr)) else {
+      preconditionFailure("cachePtr is not a pointer")
+    }
+    let kit = MCKitCache(borrowingHandle: handle)
+    // A format in the options wins over the extension, which signed manifest URLs often lack.
+    // AVPlayer has no DASH support.
+    let isHLS: Bool
+    if let format = Self.format(fromStreamOptions: options.streamOptionsJson) {
+      isHLS = format == "hls"
+    } else {
+      isHLS = ["m3u8", "m3u"].contains(url.pathExtension.lowercased())
+    }
+    let item = kit.makePlayerItem(
+      forURL: url,
+      cacheKey: url.absoluteString,
+      isHLS: isHLS,
+      strategy: options.cacheStrategy,
+      downloadMode: options.downloadMode == 1 ? "full" : "progressive",
+      videoEvictionMode: options.videoEvictionMode,
+      optionsJSON: options.streamOptionsJson
+    )
+    // Each HLS item holds a reference on the shared proxy.
+    let release: (() -> Void)? = isHLS ? { kit.releaseHlsProxy() } : nil
+    return (MCVPDefaultAVPlayerItem(playerItem: item), release)
+  }
+
+  private static func format(fromStreamOptions json: String?) -> String? {
+    guard let data = json?.data(using: .utf8),
+      let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      let format = object["format"] as? String, !format.isEmpty
+    else {
+      return nil
+    }
+    return format.lowercased()
   }
 }
 

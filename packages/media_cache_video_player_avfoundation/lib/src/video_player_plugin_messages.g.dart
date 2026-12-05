@@ -140,14 +140,46 @@ class PlatformVideoViewCreationParams {
 }
 
 class CreationOptions {
-  CreationOptions({required this.uri, required this.httpHeaders});
+  CreationOptions({
+    required this.uri,
+    required this.httpHeaders,
+    this.cachePtr,
+    this.downloadMode,
+    this.cacheStrategy,
+    this.streamOptionsJson,
+    this.videoEvictionMode,
+  });
 
   String uri;
 
   Map<String, String> httpHeaders;
 
+  /// Address of the native cache; null plays uncached.
+  int? cachePtr;
+
+  /// 0 progressive, 1 full.
+  int? downloadMode;
+
+  /// Strategy type; null uses the cache's.
+  String? cacheStrategy;
+
+  /// The item-level streaming options, as JSON; null inherits the cache's.
+  String? streamOptionsJson;
+
+  /// "whole" | "chunk"; null is unset, which the core treats differently from
+  /// "whole".
+  String? videoEvictionMode;
+
   List<Object?> _toList() {
-    return <Object?>[uri, httpHeaders];
+    return <Object?>[
+      uri,
+      httpHeaders,
+      cachePtr,
+      downloadMode,
+      cacheStrategy,
+      streamOptionsJson,
+      videoEvictionMode,
+    ];
   }
 
   Object encode() {
@@ -159,6 +191,11 @@ class CreationOptions {
     return CreationOptions(
       uri: result[0]! as String,
       httpHeaders: (result[1]! as Map<Object?, Object?>).cast<String, String>(),
+      cachePtr: result[2] as int?,
+      downloadMode: result[3] as int?,
+      cacheStrategy: result[4] as String?,
+      streamOptionsJson: result[5] as String?,
+      videoEvictionMode: result[6] as String?,
     );
   }
 
@@ -171,7 +208,13 @@ class CreationOptions {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(uri, other.uri) && _deepEquals(httpHeaders, other.httpHeaders);
+    return _deepEquals(uri, other.uri) &&
+        _deepEquals(httpHeaders, other.httpHeaders) &&
+        _deepEquals(cachePtr, other.cachePtr) &&
+        _deepEquals(downloadMode, other.downloadMode) &&
+        _deepEquals(cacheStrategy, other.cacheStrategy) &&
+        _deepEquals(streamOptionsJson, other.streamOptionsJson) &&
+        _deepEquals(videoEvictionMode, other.videoEvictionMode);
   }
 
   @override
@@ -180,7 +223,7 @@ class CreationOptions {
 
   @override
   String toString() {
-    return 'CreationOptions(uri: $uri, httpHeaders: $httpHeaders)';
+    return 'CreationOptions(uri: $uri, httpHeaders: $httpHeaders, cachePtr: $cachePtr, downloadMode: $downloadMode, cacheStrategy: $cacheStrategy, streamOptionsJson: $streamOptionsJson, videoEvictionMode: $videoEvictionMode)';
   }
 }
 

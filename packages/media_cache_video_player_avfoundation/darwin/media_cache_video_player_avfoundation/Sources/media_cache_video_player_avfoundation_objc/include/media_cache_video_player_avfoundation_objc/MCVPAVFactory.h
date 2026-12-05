@@ -107,6 +107,13 @@ NS_ASSUME_NONNULL_BEGIN
 #endif
 @end
 
+/// Wraps a real AVPlayerItem, as MCVPDefaultAVFactory creates. Public so that the plugin can
+/// wrap a player item that streams through a media-cache cache.
+@interface MCVPDefaultAVPlayerItem : NSObject <MCVPAVPlayerItem>
+- (instancetype)initWithPlayerItem:(AVPlayerItem *)playerItem;
+@property(nonatomic, readwrite) AVPlayerItem *playerItem;
+@end
+
 /// A default implementation of the MCVPAVFactory protocol, using real AVFoundation objects.
 @interface MCVPDefaultAVFactory : NSObject <MCVPAVFactory>
 @end

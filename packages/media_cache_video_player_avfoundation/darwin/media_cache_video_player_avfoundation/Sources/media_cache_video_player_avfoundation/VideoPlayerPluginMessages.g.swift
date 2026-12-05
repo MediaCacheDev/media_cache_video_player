@@ -228,21 +228,47 @@ struct PlatformVideoViewCreationParams: Hashable, CustomStringConvertible {
 struct CreationOptions: Hashable, CustomStringConvertible {
   var uri: String
   var httpHeaders: [String: String]
+  /// Address of the native cache; null plays uncached.
+  var cachePtr: Int64? = nil
+  /// 0 progressive, 1 full.
+  var downloadMode: Int64? = nil
+  /// Strategy type; null uses the cache's.
+  var cacheStrategy: String? = nil
+  /// The item-level streaming options, as JSON; null inherits the cache's.
+  var streamOptionsJson: String? = nil
+  /// "whole" | "chunk"; null is unset, which the core treats differently from
+  /// "whole".
+  var videoEvictionMode: String? = nil
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> CreationOptions? {
     let uri = pigeonVar_list[0] as! String
     let httpHeaders = pigeonVar_list[1] as! [String: String]
+    let cachePtr: Int64? = nilOrValue(pigeonVar_list[2])
+    let downloadMode: Int64? = nilOrValue(pigeonVar_list[3])
+    let cacheStrategy: String? = nilOrValue(pigeonVar_list[4])
+    let streamOptionsJson: String? = nilOrValue(pigeonVar_list[5])
+    let videoEvictionMode: String? = nilOrValue(pigeonVar_list[6])
 
     return CreationOptions(
       uri: uri,
-      httpHeaders: httpHeaders
+      httpHeaders: httpHeaders,
+      cachePtr: cachePtr,
+      downloadMode: downloadMode,
+      cacheStrategy: cacheStrategy,
+      streamOptionsJson: streamOptionsJson,
+      videoEvictionMode: videoEvictionMode
     )
   }
   func toList() -> [Any?] {
     return [
       uri,
       httpHeaders,
+      cachePtr,
+      downloadMode,
+      cacheStrategy,
+      streamOptionsJson,
+      videoEvictionMode,
     ]
   }
   static func == (lhs: CreationOptions, rhs: CreationOptions) -> Bool {
@@ -251,17 +277,29 @@ struct CreationOptions: Hashable, CustomStringConvertible {
     }
     return VideoPlayerPluginMessagesPigeonInternal.deepEquals(lhs.uri, rhs.uri)
       && VideoPlayerPluginMessagesPigeonInternal.deepEquals(lhs.httpHeaders, rhs.httpHeaders)
+      && VideoPlayerPluginMessagesPigeonInternal.deepEquals(lhs.cachePtr, rhs.cachePtr)
+      && VideoPlayerPluginMessagesPigeonInternal.deepEquals(lhs.downloadMode, rhs.downloadMode)
+      && VideoPlayerPluginMessagesPigeonInternal.deepEquals(lhs.cacheStrategy, rhs.cacheStrategy)
+      && VideoPlayerPluginMessagesPigeonInternal.deepEquals(
+        lhs.streamOptionsJson, rhs.streamOptionsJson)
+      && VideoPlayerPluginMessagesPigeonInternal.deepEquals(
+        lhs.videoEvictionMode, rhs.videoEvictionMode)
   }
 
   func hash(into hasher: inout Hasher) {
     hasher.combine("CreationOptions")
     VideoPlayerPluginMessagesPigeonInternal.deepHash(value: uri, hasher: &hasher)
     VideoPlayerPluginMessagesPigeonInternal.deepHash(value: httpHeaders, hasher: &hasher)
+    VideoPlayerPluginMessagesPigeonInternal.deepHash(value: cachePtr, hasher: &hasher)
+    VideoPlayerPluginMessagesPigeonInternal.deepHash(value: downloadMode, hasher: &hasher)
+    VideoPlayerPluginMessagesPigeonInternal.deepHash(value: cacheStrategy, hasher: &hasher)
+    VideoPlayerPluginMessagesPigeonInternal.deepHash(value: streamOptionsJson, hasher: &hasher)
+    VideoPlayerPluginMessagesPigeonInternal.deepHash(value: videoEvictionMode, hasher: &hasher)
   }
 
   public var description: String {
     return
-      "CreationOptions(uri: \(String(describing: uri)), httpHeaders: \(String(describing: httpHeaders)))"
+      "CreationOptions(uri: \(String(describing: uri)), httpHeaders: \(String(describing: httpHeaders)), cachePtr: \(String(describing: cachePtr)), downloadMode: \(String(describing: downloadMode)), cacheStrategy: \(String(describing: cacheStrategy)), streamOptionsJson: \(String(describing: streamOptionsJson)), videoEvictionMode: \(String(describing: videoEvictionMode)))"
   }
 }
 

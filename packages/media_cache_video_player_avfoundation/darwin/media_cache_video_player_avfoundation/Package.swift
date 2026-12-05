@@ -9,14 +9,14 @@ import PackageDescription
 let package = Package(
   name: "media_cache_video_player_avfoundation",
   platforms: [
-    .iOS("13.0"),
-    .macOS("10.15"),
+    .iOS("15.0")
   ],
   products: [
     .library(name: "media-cache-video-player-avfoundation", targets: ["media_cache_video_player_avfoundation"])
   ],
   dependencies: [
-    .package(name: "FlutterFramework", path: "../FlutterFramework")
+    .package(name: "FlutterFramework", path: "../FlutterFramework"),
+    .package(url: "https://github.com/MediaCacheDev/media-cache", "1.0.0"..<"2.0.0"),
   ],
   targets: [
     .target(
@@ -24,6 +24,7 @@ let package = Package(
       dependencies: [
         "media_cache_video_player_avfoundation_objc",
         .product(name: "FlutterFramework", package: "FlutterFramework"),
+        .product(name: "MediaCacheKit", package: "media-cache"),
       ],
       resources: [
         .process("Resources")
@@ -32,8 +33,7 @@ let package = Package(
     .target(
       name: "media_cache_video_player_avfoundation_objc",
       dependencies: [
-        .target(name: "media_cache_video_player_avfoundation_ios", condition: .when(platforms: [.iOS])),
-        .target(name: "media_cache_video_player_avfoundation_macos", condition: .when(platforms: [.macOS])),
+        .target(name: "media_cache_video_player_avfoundation_ios", condition: .when(platforms: [.iOS]))
       ],
       cSettings: [
         .headerSearchPath("include/media_cache_video_player_avfoundation")
@@ -41,13 +41,6 @@ let package = Package(
     ),
     .target(
       name: "media_cache_video_player_avfoundation_ios",
-      cSettings: [
-        .headerSearchPath(
-          "../media_cache_video_player_avfoundation_objc/include/media_cache_video_player_avfoundation_objc")
-      ]
-    ),
-    .target(
-      name: "media_cache_video_player_avfoundation_macos",
       cSettings: [
         .headerSearchPath(
           "../media_cache_video_player_avfoundation_objc/include/media_cache_video_player_avfoundation_objc")
