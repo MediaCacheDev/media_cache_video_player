@@ -12,6 +12,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import dev.mediacache.applyBitrate
 import dev.mediacache.flutter.videoplayer.ExoPlayerEventListener
 import dev.mediacache.flutter.videoplayer.VideoAsset
 import dev.mediacache.flutter.videoplayer.VideoPlayer
@@ -126,6 +127,7 @@ constructor(
           }
         }
         val trackSelector = DefaultTrackSelector(context)
+        trackSelector.applyBitrate(asset.bitrate)
         builder
             .setTrackSelector(trackSelector)
             .setMediaSourceFactory(asset.getMediaSourceFactory(context))

@@ -520,7 +520,17 @@ data class CreationOptions(
     val formatHint: PlatformVideoFormat? = null,
     val httpHeaders: Map<String, String>,
     val userAgent: String? = null,
-    val backBufferDurationMs: Long? = null
+    val backBufferDurationMs: Long? = null,
+    /** Address of the native cache; null plays uncached. */
+    val cachePtr: Long? = null,
+    /** 0 progressive, 1 full. */
+    val downloadMode: Long? = null,
+    /** Strategy type; null uses the cache's. */
+    val cacheStrategy: String? = null,
+    /** The item-level streaming options, as JSON; null inherits the cache's. */
+    val streamOptionsJson: String? = null,
+    /** "whole" | "chunk"; null is unset, which the core treats differently from "whole". */
+    val videoEvictionMode: String? = null
 ) {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): CreationOptions {
@@ -529,7 +539,22 @@ data class CreationOptions(
       val httpHeaders = pigeonVar_list[2] as Map<String, String>
       val userAgent = pigeonVar_list[3] as String?
       val backBufferDurationMs = pigeonVar_list[4] as Long?
-      return CreationOptions(uri, formatHint, httpHeaders, userAgent, backBufferDurationMs)
+      val cachePtr = pigeonVar_list[5] as Long?
+      val downloadMode = pigeonVar_list[6] as Long?
+      val cacheStrategy = pigeonVar_list[7] as String?
+      val streamOptionsJson = pigeonVar_list[8] as String?
+      val videoEvictionMode = pigeonVar_list[9] as String?
+      return CreationOptions(
+          uri,
+          formatHint,
+          httpHeaders,
+          userAgent,
+          backBufferDurationMs,
+          cachePtr,
+          downloadMode,
+          cacheStrategy,
+          streamOptionsJson,
+          videoEvictionMode)
     }
   }
 
@@ -540,6 +565,11 @@ data class CreationOptions(
         httpHeaders,
         userAgent,
         backBufferDurationMs,
+        cachePtr,
+        downloadMode,
+        cacheStrategy,
+        streamOptionsJson,
+        videoEvictionMode,
     )
   }
 
@@ -555,7 +585,12 @@ data class CreationOptions(
         MessagesPigeonUtils.deepEquals(this.formatHint, other.formatHint) &&
         MessagesPigeonUtils.deepEquals(this.httpHeaders, other.httpHeaders) &&
         MessagesPigeonUtils.deepEquals(this.userAgent, other.userAgent) &&
-        MessagesPigeonUtils.deepEquals(this.backBufferDurationMs, other.backBufferDurationMs)
+        MessagesPigeonUtils.deepEquals(this.backBufferDurationMs, other.backBufferDurationMs) &&
+        MessagesPigeonUtils.deepEquals(this.cachePtr, other.cachePtr) &&
+        MessagesPigeonUtils.deepEquals(this.downloadMode, other.downloadMode) &&
+        MessagesPigeonUtils.deepEquals(this.cacheStrategy, other.cacheStrategy) &&
+        MessagesPigeonUtils.deepEquals(this.streamOptionsJson, other.streamOptionsJson) &&
+        MessagesPigeonUtils.deepEquals(this.videoEvictionMode, other.videoEvictionMode)
   }
 
   override fun hashCode(): Int {
@@ -565,11 +600,16 @@ data class CreationOptions(
     result = 31 * result + MessagesPigeonUtils.deepHash(this.httpHeaders)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.userAgent)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.backBufferDurationMs)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.cachePtr)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.downloadMode)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.cacheStrategy)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.streamOptionsJson)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.videoEvictionMode)
     return result
   }
 
   override fun toString(): String {
-    return "CreationOptions(uri=$uri, formatHint=$formatHint, httpHeaders=$httpHeaders, userAgent=$userAgent, backBufferDurationMs=$backBufferDurationMs)"
+    return "CreationOptions(uri=$uri, formatHint=$formatHint, httpHeaders=$httpHeaders, userAgent=$userAgent, backBufferDurationMs=$backBufferDurationMs, cachePtr=$cachePtr, downloadMode=$downloadMode, cacheStrategy=$cacheStrategy, streamOptionsJson=$streamOptionsJson, videoEvictionMode=$videoEvictionMode)"
   }
 }
 

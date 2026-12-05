@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:media_cache_video_player/platform.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'messages.g.dart' hide videoEvents;
@@ -22,8 +23,10 @@ Stream<PlatformVideoEvent> _productionVideoEventStreamProvider(String streamIden
 }
 
 /// An Android implementation of [VideoPlayerPlatform] that uses the
-/// Pigeon-generated [VideoPlayerApi].
-class MediaCacheAndroidVideoPlayer extends VideoPlayerPlatform {
+/// Pigeon-generated [VideoPlayerApi], and plays `CachedVideoPlayerController`s
+/// through their cache.
+class MediaCacheAndroidVideoPlayer extends VideoPlayerPlatform
+    implements MediaCacheVideoPlayerPlatform {
   /// Creates a new Android video player implementation instance.
   MediaCacheAndroidVideoPlayer({
     @visibleForTesting AndroidVideoPlayerApi? pluginApi,
@@ -74,7 +77,9 @@ class MediaCacheAndroidVideoPlayer extends VideoPlayerPlatform {
 
   @override
   Future<int?> createWithOptions(VideoCreationOptions options) async {
-    final DataSource dataSource = options.dataSource;
+    final MediaCachePlayerClaim claim = MediaCachePlayerTickets.claim(options.dataSource);
+    final DataSource dataSource = claim.dataSource;
+    final MediaCacheStreamConfig? stream = claim.stream;
 
     String? uri;
     PlatformVideoFormat? formatHint;
@@ -104,6 +109,11 @@ class MediaCacheAndroidVideoPlayer extends VideoPlayerPlatform {
       userAgent: userAgent,
       formatHint: formatHint,
       backBufferDurationMs: options.videoPlayerOptions?.backBufferDurationMs,
+      cachePtr: stream?.cachePtr,
+      downloadMode: stream?.downloadMode,
+      cacheStrategy: stream?.cacheStrategy,
+      streamOptionsJson: stream?.streamOptionsJson,
+      videoEvictionMode: stream?.videoEvictionMode,
     );
 
     final int playerId;

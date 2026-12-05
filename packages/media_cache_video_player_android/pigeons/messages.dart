@@ -83,6 +83,24 @@ class CreationOptions {
   Map<String, String> httpHeaders;
   String? userAgent;
   int? backBufferDurationMs;
+
+  // media-cache: set when the player streams through a cache.
+
+  /// Address of the native cache; null plays uncached.
+  int? cachePtr;
+
+  /// 0 progressive, 1 full.
+  int? downloadMode;
+
+  /// Strategy type; null uses the cache's.
+  String? cacheStrategy;
+
+  /// The item-level streaming options, as JSON; null inherits the cache's.
+  String? streamOptionsJson;
+
+  /// "whole" | "chunk"; null is unset, which the core treats differently from
+  /// "whole".
+  String? videoEvictionMode;
 }
 
 class TexturePlayerIds {

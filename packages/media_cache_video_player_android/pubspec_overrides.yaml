@@ -1,0 +1,4 @@
+# Resolves the controller package from this repo. Not published (see .pubignore).
+dependency_overrides:
+  media_cache_video_player:
+    path: ../media_cache_video_player

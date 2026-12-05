@@ -8,6 +8,10 @@ import android.util.LongSparseArray
 import androidx.annotation.VisibleForTesting
 import androidx.core.util.forEach
 import androidx.core.util.isEmpty
+import dev.mediacache.NativeBridge
+import dev.mediacache.StreamingSessionOptions
+import dev.mediacache.VideoDownloadMode
+import dev.mediacache.VideoShape
 import io.flutter.FlutterInjector
 import io.flutter.Log
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -125,7 +129,7 @@ class VideoPlayerPlugin
             videoAsset,
             playerOptions)
 
-    registerPlayerInstance(videoPlayer, id, flutterState.binaryMessenger)
+    registerPlayerInstance(videoPlayer, id, videoAsset, flutterState.binaryMessenger)
     return id
   }
 
@@ -149,12 +153,16 @@ class VideoPlayerPlugin
             videoAsset,
             playerOptions)
 
-    registerPlayerInstance(videoPlayer, id, flutterState.binaryMessenger)
+    registerPlayerInstance(videoPlayer, id, videoAsset, flutterState.binaryMessenger)
     return TexturePlayerIds(id, handle.id())
   }
 
   private fun videoAssetWithOptions(options: CreationOptions): VideoAsset {
     val uri = options.uri
+    val cachePtr = options.cachePtr
+    if (cachePtr != null) {
+      return cacheVideoAsset(uri, cachePtr, options)
+    }
     if (uri.startsWith("asset:")) {
       return VideoAsset.fromAssetUrl(uri)
     } else if (uri.startsWith("rtsp:")) {
@@ -171,12 +179,50 @@ class VideoPlayerPlugin
     }
   }
 
-  private fun registerPlayerInstance(player: VideoPlayer, id: Long, messenger: BinaryMessenger) {
+  private fun cacheVideoAsset(uri: String, cachePtr: Long, options: CreationOptions): VideoAsset {
+    val streamOptions = StreamingSessionOptions.fromJsonString(options.streamOptionsJson)
+    val request = streamOptions?.request
+    val formatOverride =
+        when (options.formatHint) {
+          PlatformVideoFormat.HLS -> "hls"
+          PlatformVideoFormat.DASH -> "dash"
+          else -> null
+        }
+    // Resolved exactly as get() and put() resolve it; -1 inherits the cache's
+    // includeQueryString.
+    val includeQueryString =
+        when (request?.includeQueryString) {
+          null -> -1
+          true -> 1
+          false -> 0
+        }
+    val cacheKey =
+        NativeBridge.resolveCacheKey(cachePtr, uri, request?.cacheKey, includeQueryString)
+    return CacheVideoAsset(
+        uri,
+        cachePtr,
+        if (options.downloadMode == 1L) VideoDownloadMode.FULL else VideoDownloadMode.PROGRESSIVE,
+        options.cacheStrategy,
+        streamOptions,
+        VideoShape.fromWire(options.videoEvictionMode),
+        formatOverride,
+        cacheKey)
+  }
+
+  private fun registerPlayerInstance(
+      player: VideoPlayer,
+      id: Long,
+      asset: VideoAsset,
+      messenger: BinaryMessenger
+  ) {
     // Set up the instance-specific API handler, and make sure it is removed when the player is
     // disposed.
     val channelSuffix = id.toString()
     setUp(messenger, player, channelSuffix)
-    player.setDisposeHandler { VideoPlayerInstanceApi.setUp(messenger, null, channelSuffix) }
+    player.setDisposeHandler {
+      VideoPlayerInstanceApi.setUp(messenger, null, channelSuffix)
+      asset.release()
+    }
 
     videoPlayers.put(id, player)
   }

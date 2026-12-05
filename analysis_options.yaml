@@ -1,0 +1,4 @@
+# The players' Dart code is formatted as upstream (flutter/packages) formats it, so
+# an upstream sync diffs only what changed.
+formatter:
+  page_width: 100

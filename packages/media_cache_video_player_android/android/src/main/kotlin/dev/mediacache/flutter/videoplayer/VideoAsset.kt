@@ -25,6 +25,13 @@ protected constructor(@JvmField protected val assetUrl: String?) {
    */
   abstract fun getMediaSourceFactory(context: Context): MediaSource.Factory
 
+  /** The `bitrate` cap for adaptive streams ("lowest", "2.5M", …), or `null` for none. */
+  open val bitrate: String?
+    get() = null
+
+  /** Releases what [getMediaSourceFactory] opened, once the player is disposed. */
+  open fun release() {}
+
   /** Streaming formats that can be provided to the video player as a hint. */
   internal enum class StreamingFormat {
     /** Default, if the format is either not known or not another valid format. */
