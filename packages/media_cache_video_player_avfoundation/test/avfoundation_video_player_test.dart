@@ -383,7 +383,7 @@ void main() {
       const playerId = 1;
       final (MediaCacheAVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: playerId);
-      const mockChannel = 'flutter.dev/videoPlayer/videoEvents$playerId';
+      const mockChannel = 'dev.mediacache.flutter/videoPlayer/videoEvents$playerId';
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler(
         mockChannel,
         (ByteData? message) async {

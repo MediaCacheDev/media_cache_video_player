@@ -117,10 +117,10 @@ NSObject<FlutterMessageCodec> *MCVPGetVideoPlayerInstanceMessagesCodec(void);
                                              error:(FlutterError *_Nullable *_Nonnull)error;
 @end
 
-extern void SetUpFVPVideoPlayerInstanceApi(id<FlutterBinaryMessenger> binaryMessenger,
+extern void SetUpMCVPVideoPlayerInstanceApi(id<FlutterBinaryMessenger> binaryMessenger,
                                            NSObject<MCVPVideoPlayerInstanceApi> *_Nullable api);
 
-extern void SetUpFVPVideoPlayerInstanceApiWithSuffix(
+extern void SetUpMCVPVideoPlayerInstanceApiWithSuffix(
     id<FlutterBinaryMessenger> binaryMessenger, NSObject<MCVPVideoPlayerInstanceApi> *_Nullable api,
     NSString *messageChannelSuffix);
 

@@ -480,12 +480,12 @@ NSObject<FlutterMessageCodec> *MCVPGetVideoPlayerInstanceMessagesCodec(void) {
   });
   return sSharedObject;
 }
-void SetUpFVPVideoPlayerInstanceApi(id<FlutterBinaryMessenger> binaryMessenger,
+void SetUpMCVPVideoPlayerInstanceApi(id<FlutterBinaryMessenger> binaryMessenger,
                                     NSObject<MCVPVideoPlayerInstanceApi> *api) {
-  SetUpFVPVideoPlayerInstanceApiWithSuffix(binaryMessenger, api, @"");
+  SetUpMCVPVideoPlayerInstanceApiWithSuffix(binaryMessenger, api, @"");
 }
 
-void SetUpFVPVideoPlayerInstanceApiWithSuffix(id<FlutterBinaryMessenger> binaryMessenger,
+void SetUpMCVPVideoPlayerInstanceApiWithSuffix(id<FlutterBinaryMessenger> binaryMessenger,
                                               NSObject<MCVPVideoPlayerInstanceApi> *api,
                                               NSString *messageChannelSuffix) {
   messageChannelSuffix = messageChannelSuffix.length > 0

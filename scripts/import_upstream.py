@@ -50,14 +50,23 @@ PACKAGES = {
             # Module and target names, Pigeon channels, the privacy bundle.
             (r"(?<!\w)video_player_avfoundation", "media_cache_video_player_avfoundation"),
             (r"(?<![\w-])video-player-avfoundation", "media-cache-video-player-avfoundation"),
-            # Obj-C has one global class namespace, so every class is renamed.
-            (r"\bFVP", "MCVP"),
+            # Obj-C has one global namespace, so every class, function and
+            # constant is renamed, including SetUpFVP… and kFVP….
+            (r"(?:\b|(?<=SetUp)|(?<=\bk))FVP", "MCVP"),
             (r"\bAVFoundationVideoPlayer\b", "MediaCacheAVFoundationVideoPlayer"),
+            # The platform-view type and the event channel.
+            (r"plugins\.flutter\.dev/video_player_ios\b", "plugins.flutter.dev/media_cache_video_player_ios"),
+            (r"flutter\.dev/videoPlayer/videoEvents", "dev.mediacache.flutter/videoPlayer/videoEvents"),
         ],
         # macOS stays on the official implementation; the native tests run in
         # upstream's example app, which isn't imported.
         "drop": ["darwin/RunnerTests", "darwin/*/Sources/*_macos"],
-        "forbidden": [r"(?<!\w)video_player_avfoundation", r"\bFVP"],
+        "forbidden": [
+            r"(?<!\w)video_player_avfoundation",
+            r"FVP",
+            r"(?<!\w)video_player_ios",
+            r"flutter\.dev/videoPlayer",
+        ],
     },
 }
 

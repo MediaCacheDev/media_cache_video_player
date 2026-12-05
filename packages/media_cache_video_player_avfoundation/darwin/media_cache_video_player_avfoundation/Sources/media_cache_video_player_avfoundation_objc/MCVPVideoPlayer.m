@@ -19,7 +19,7 @@ static void *rateContext = &rateContext;
 /// Note: Apple does not provide a constant for this key.
 /// AVURLAsset.variants is documented via Apple's current async-loading API docs:
 /// https://developer.apple.com/documentation/avfoundation/avpartialasyncproperty/variants
-static NSString *const kFVPAssetVariantsKey = @"variants";
+static NSString *const kMCVPAssetVariantsKey = @"variants";
 
 /// Registers KVO observers on 'object' for each entry in 'observations', which must be a
 /// dictionary mapping KVO keys to NSValue-wrapped context pointers.
@@ -494,12 +494,12 @@ NS_INLINE CGFloat radiansToDegrees(CGFloat radians) {
   // Use AVAssetVariant API for iOS 15+ to get HLS variants
   if (@available(iOS 15.0, macOS 12.0, *)) {
     [urlAsset
-        loadValuesAsynchronouslyForKeys:@[ kFVPAssetVariantsKey ]
+        loadValuesAsynchronouslyForKeys:@[ kMCVPAssetVariantsKey ]
                       completionHandler:^{
                         dispatch_async(dispatch_get_main_queue(), ^{
                           NSError *error = nil;
                           AVKeyValueStatus status =
-                              [urlAsset statusOfValueForKey:kFVPAssetVariantsKey error:&error];
+                              [urlAsset statusOfValueForKey:kMCVPAssetVariantsKey error:&error];
 
                           if (status == AVKeyValueStatusLoaded) {
                             NSArray<AVAssetVariant *> *variants = urlAsset.variants;
