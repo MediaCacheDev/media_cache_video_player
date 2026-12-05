@@ -1,0 +1,30 @@
+name: media_cache_video_player_example
+description: Tester app for media_cache_video_player.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+# Installed from a registry, as an app would: the local unpub
+# (PUB_HOSTED_URL=http://localhost:4000, `make publish-local`), else pub.dev.
+dependencies:
+  flutter:
+    sdk: flutter
+  chewie: ^1.8.0
+  media_cache: ^1.0.0
+  media_cache_video_player: ^1.0.0
+  media_cache_video_player_android: ^2.13.0
+  path_provider: ^2.1.0
+  video_player: ^2.11.0
+  video_player_platform_interface: ^6.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
