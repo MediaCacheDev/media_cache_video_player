@@ -7,7 +7,7 @@
         errorLine1="          a.all { (b as Map&lt;Any?, Any?>).containsKey(it.key) &amp;&amp; deepEquals(it.value, b[it.key]) }"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/io/flutter/plugins/videoplayer/Messages.kt"
+            file="src/main/kotlin/dev/mediacache/flutter/videoplayer/Messages.kt"
             line="58"
             column="19"/>
     </issue>

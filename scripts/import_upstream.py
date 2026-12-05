@@ -33,13 +33,14 @@ PACKAGES = {
         ],
         "contents": [
             (r"io\.flutter\.plugins\.videoplayer", "dev.mediacache.flutter.videoplayer"),
+            (r"io/flutter/plugins/videoplayer", "dev/mediacache/flutter/videoplayer"),
             # Pigeon channels, the platform-view type, Dart imports, Gradle.
             (r"(?<!\w)video_player_android", "media_cache_video_player_android"),
             (r"\bAndroidVideoPlayer\b", "MediaCacheAndroidVideoPlayer"),
         ],
         # Upstream's native tests run in its example app, which isn't imported.
         "drop": ["android/src/test", "android/src/androidTest"],
-        "forbidden": [r"io\.flutter\.plugins\.videoplayer", r"(?<!\w)video_player_android"],
+        "forbidden": [r"io[./]flutter[./]plugins[./]videoplayer", r"(?<!\w)video_player_android"],
     },
     "avfoundation": {
         "upstream": "video_player_avfoundation",
