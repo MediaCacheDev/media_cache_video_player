@@ -7,7 +7,7 @@ import 'package:pigeon/pigeon.dart';
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
-    kotlinOut: 'android/src/main/kotlin/io/flutter/plugins/videoplayer/Messages.kt',
+    kotlinOut: 'android/src/main/kotlin/dev/mediacache/flutter/videoplayer/Messages.kt',
     kotlinOptions: KotlinOptions(package: 'dev.mediacache.flutter.videoplayer'),
     copyrightHeader: 'pigeons/copyright.txt',
   ),
