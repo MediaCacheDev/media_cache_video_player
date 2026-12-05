@@ -95,6 +95,14 @@ packages.
 The integration tests fetch from media-cache's test server:
 `node test-server/index.js` in media-cache, on port 4567.
 
+The example's integration tests cover how the player fits into an app:
+that Flutter selects our players, `chewie`, plain uncached controllers,
+concurrent controllers and a failed download. The cache playback suite
+(progressive, download, HLS, DASH, cache keys, bitrate caps) runs in
+media-cache's Flutter tester app, which installs these packages from the
+local unpub (`make install-test-app-flutter` there publishes them from a
+checkout of this repo beside it). Run it after changing a player.
+
 ## Licence
 
 `media_cache_video_player` is MIT licensed. The two players are derived from

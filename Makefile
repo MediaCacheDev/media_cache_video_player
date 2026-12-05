@@ -18,7 +18,7 @@ DEVICE ?=
 
 PACKAGES := media_cache_video_player media_cache_video_player_android media_cache_video_player_avfoundation
 PLAYERS := media_cache_video_player_android media_cache_video_player_avfoundation
-TESTS := integration_test/player_test.dart integration_test/video_playback_test.dart
+TESTS := integration_test/player_test.dart
 
 # flutter/packages formats Kotlin with this ktfmt, at its default style.
 KTFMT_VERSION := 0.46
