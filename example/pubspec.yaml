@@ -16,6 +16,7 @@ dependencies:
   media_cache: ^1.0.0
   media_cache_video_player: ^1.0.0
   media_cache_video_player_android: ^2.13.0
+  media_cache_video_player_avfoundation: ^2.12.1
   path_provider: ^2.1.0
   video_player: ^2.11.0
   video_player_platform_interface: ^6.6.0

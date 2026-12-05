@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Written by media-cache's scripts/build_spm_local.sh --mirror; machine-specific.
+**/xcshareddata/swiftpm/configuration/
+**/xcshareddata/swiftpm/Package.resolved
