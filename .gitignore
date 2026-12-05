@@ -19,3 +19,4 @@ android/.kotlin/
 **/ios/Runner/GeneratedPluginRegistrant.*
 **/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 .build-logs/
+.tools/
