@@ -118,7 +118,7 @@ class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform {
         viewState,
         eventChannel: EventChannel(
           // This must match the channel name used in MCVPVideoPlayerPlugin.m.
-          'flutter.dev/videoPlayer/videoEvents$playerId',
+          'dev.mediacache.flutter/videoPlayer/videoEvents$playerId',
         ),
       );
     });
@@ -315,7 +315,7 @@ class MediaCacheAVFoundationVideoPlayer extends VideoPlayerPlatform {
     return IgnorePointer(
       // IgnorePointer so that GestureDetector can be used above the platform view.
       child: UiKitView(
-        viewType: 'plugins.flutter.dev/video_player_ios',
+        viewType: 'plugins.flutter.dev/media_cache_video_player_ios',
         creationParams: creationParams,
         creationParamsCodec: AVFoundationVideoPlayerApi.pigeonChannelCodec,
       ),

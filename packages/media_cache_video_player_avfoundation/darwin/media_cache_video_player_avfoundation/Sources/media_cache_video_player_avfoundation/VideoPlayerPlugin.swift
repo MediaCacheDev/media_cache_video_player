@@ -87,7 +87,7 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
         return instance?.playersByIdentifier[playerIdentifier]
       }
     )
-    registrar.register(factory, withId: "plugins.flutter.dev/video_player_ios")
+    registrar.register(factory, withId: "plugins.flutter.dev/media_cache_video_player_ios")
 
     AVFoundationVideoPlayerApiSetup.setUp(binaryMessenger: messenger, api: instance)
   }
@@ -251,11 +251,11 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
 
     let channelSuffix = "\(playerId)"
     // Set up the player-specific API handler, and its onDispose unregistration.
-    SetUpFVPVideoPlayerInstanceApiWithSuffix(binaryMessenger, player, channelSuffix)
+    SetUpMCVPVideoPlayerInstanceApiWithSuffix(binaryMessenger, player, channelSuffix)
 
     player.onDisposed = { [weak self] in
       guard let strongSelf = self else { return }
-      SetUpFVPVideoPlayerInstanceApiWithSuffix(strongSelf.binaryMessenger, nil, channelSuffix)
+      SetUpMCVPVideoPlayerInstanceApiWithSuffix(strongSelf.binaryMessenger, nil, channelSuffix)
       extraDisposeHandler?()
       strongSelf.playersByIdentifier.removeValue(forKey: playerId)
     }
@@ -263,7 +263,7 @@ public final class VideoPlayerPlugin: NSObject, FlutterPlugin, AVFoundationVideo
     // Set up the event channel.
     let eventBridge = MCVPEventBridge(
       messenger: binaryMessenger,
-      channelName: "flutter.dev/videoPlayer/videoEvents\(channelSuffix)"
+      channelName: "dev.mediacache.flutter/videoPlayer/videoEvents\(channelSuffix)"
     )
     player.eventListener = eventBridge
 
