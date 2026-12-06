@@ -1,7 +1,23 @@
+<p align="center">
+  <a href="https://mediacache.dev"><img src="https://raw.githubusercontent.com/MediaCacheDev/media-cache/main/website/static/img/mediacache-logo.png" alt="MediaCache" width="220" /></a>
+</p>
+<p align="center">
+  <a href="https://mediacache.dev"><strong>mediacache.dev</strong></a>
+</p>
+<p align="center">
+  <a href="https://pub.dev/packages/media_cache_video_player_android"><img src="https://img.shields.io/pub/v/media_cache_video_player_android" alt="pub.dev version" /></a>
+  <a href="https://github.com/MediaCacheDev/media_cache_video_player/blob/main/packages/media_cache_video_player_android/LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="BSD 3-Clause license" /></a>
+  <a href="https://mediacache.dev/getting-started/quick-start/?platform=flutter"><img src="https://img.shields.io/badge/docs-mediacache.dev-0a7ea4" alt="Documentation" /></a>
+  <a href="https://pub.dev/documentation/media_cache_video_player/latest/"><img src="https://img.shields.io/badge/API-reference-0a7ea4" alt="API reference" /></a>
+</p>
+
 # media_cache_video_player_android
 
 The Android implementation of `video_player` used by
-[`media_cache_video_player`](https://pub.dev/packages/media_cache_video_player).
+[`media_cache_video_player`](https://pub.dev/packages/media_cache_video_player):
+it plays video in ExoPlayer through a [MediaCache](https://mediacache.dev)
+cache, so videos start at once, cache while they play and replay offline, for
+MP4, WebM, HLS and DASH.
 
 It is [`video_player_android`](https://pub.dev/packages/video_player_android)
 with one addition: a `CachedVideoPlayerController` plays through its
@@ -17,3 +33,11 @@ Add it to your app's dependencies, as described in the
 [`media_cache_video_player` README](https://pub.dev/packages/media_cache_video_player).
 It has to be a direct dependency: that is what makes Flutter select it instead
 of `video_player_android`.
+
+## Links
+
+**[Website](https://mediacache.dev/getting-started/quick-start/?platform=flutter)** · **[Full MediaCache documentation on GitHub](https://github.com/MediaCacheDev/media-cache#readme)** · **[API reference](https://pub.dev/documentation/media_cache_video_player/latest/)** · **[Source](https://github.com/MediaCacheDev/media_cache_video_player)**
+
+## License
+
+BSD 3-Clause, as `video_player_android` is: see [LICENSE](LICENSE).

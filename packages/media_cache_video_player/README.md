@@ -1,10 +1,31 @@
 <p align="center">
   <a href="https://mediacache.dev"><img src="https://raw.githubusercontent.com/MediaCacheDev/media-cache/main/website/static/img/mediacache-logo.png" alt="MediaCache" width="220" /></a>
 </p>
+<p align="center">
+  <a href="https://mediacache.dev"><strong>mediacache.dev</strong></a>
+</p>
+<p align="center">
+  <a href="https://pub.dev/packages/media_cache_video_player"><img src="https://img.shields.io/pub/v/media_cache_video_player" alt="pub.dev version" /></a>
+  <a href="https://github.com/MediaCacheDev/media_cache_video_player/blob/main/packages/media_cache_video_player/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+  <a href="https://mediacache.dev/getting-started/quick-start/?platform=flutter"><img src="https://img.shields.io/badge/docs-mediacache.dev-0a7ea4" alt="Documentation" /></a>
+  <a href="https://pub.dev/documentation/media_cache_video_player/latest/"><img src="https://img.shields.io/badge/API-reference-0a7ea4" alt="API reference" /></a>
+</p>
 
 # media_cache_video_player
 
-**Flutter's `video_player`, playing through [MediaCache](https://mediacache.dev).**
+**Cached video playback for Flutter's `video_player`, on Android and iOS.**
+
+Videos start playing at once and cache while they play, so the next play comes
+from disk, works offline and costs no bandwidth. MP4 and HLS everywhere, and
+WebM and DASH on Android, stream through
+[MediaCache](https://mediacache.dev) into ExoPlayer and AVPlayer, with
+prefetching, partial caching, bitrate caps and every cache policy of
+[`media_cache`](https://pub.dev/packages/media_cache): strategies, TTL, eviction,
+pinning and tags. And it changes nothing in your player code: the controller is
+a real `VideoPlayerController`, so `VideoPlayer`, `chewie` and anything else
+built on `video_player` play cached video as they are.
+
+**[Website](https://mediacache.dev/getting-started/quick-start/?platform=flutter)** · **[Full MediaCache documentation on GitHub](https://github.com/MediaCacheDev/media-cache#readme)** · **[API reference](https://pub.dev/documentation/media_cache_video_player/latest/)** · **[Source](https://github.com/MediaCacheDev/media_cache_video_player)**
 
 `CachedVideoPlayerController` is a `VideoPlayerController` that plays through a
 [`media_cache`](https://pub.dev/packages/media_cache) cache, on Android
@@ -76,4 +97,17 @@ HLS and DASH URLs without an extension, and `getOptions`, which accepts a
 `StreamingSessionOptions` for the prefetch and bitrate settings. Anything left
 unset uses the cache's configuration.
 
-The full documentation is at [mediacache.dev](https://mediacache.dev).
+## Documentation
+
+- **[mediacache.dev](https://mediacache.dev/getting-started/quick-start/?platform=flutter)**,
+  with guides for every cache feature.
+- **[API reference](https://pub.dev/documentation/media_cache_video_player/latest/)**.
+- **[The full MediaCache documentation on GitHub](https://github.com/MediaCacheDev/media-cache#readme)**,
+  in one README, including the video player's section.
+- **[This package's source](https://github.com/MediaCacheDev/media_cache_video_player)**,
+  with the two players and how they track upstream.
+
+## License
+
+MIT, like `media_cache`. The two players are derived from the Flutter project's
+`video_player` implementations and keep their BSD 3-Clause licence.
