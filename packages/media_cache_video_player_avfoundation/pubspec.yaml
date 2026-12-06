@@ -23,7 +23,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  media_cache_video_player: ^1.0.0
+  media_cache_video_player: ^2.14.1
   meta: ^1.10.0
   video_player_platform_interface: ^6.8.0
 

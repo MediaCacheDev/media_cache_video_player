@@ -5,6 +5,8 @@
 #   make test           unit tests of the three packages
 #   make pigeon         regenerate the players' pigeon code, formatted as flutter/packages does
 #   make publish-local  publish the packages to the local unpub registry
+#   make publish-dry-run  validate the packages for pub.dev, upload nothing
+#   make publish        publish the packages to pub.dev (after media_cache)
 #   make e2e-android    integration tests on a running Android emulator (DEVICE=…)
 #   make e2e-ios        integration tests on a booted iOS simulator (DEVICE=…)
 #
@@ -26,7 +28,7 @@ KTFMT := .tools/ktfmt-$(KTFMT_VERSION)-jar-with-dependencies.jar
 
 export PUB_HOSTED_URL := $(PUB_REGISTRY)
 
-.PHONY: get analyze test pigeon publish-local e2e-android e2e-ios
+.PHONY: get analyze test pigeon publish-local publish-dry-run publish e2e-android e2e-ios
 
 get:
 	@for p in $(PACKAGES); do (cd packages/$$p && flutter pub get) || exit 1; done
@@ -55,6 +57,12 @@ $(KTFMT):
 
 publish-local:
 	scripts/publish_local.sh
+
+publish-dry-run:
+	scripts/publish_pub.sh --dry-run
+
+publish:
+	scripts/publish_pub.sh
 
 # The tests fetch from media-cache's test server on port 4567, and the app
 # installs the packages from the local registries, as a user's app would:

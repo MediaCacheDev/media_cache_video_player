@@ -23,16 +23,18 @@ It is a real `VideoPlayerController`, so it works with `video_player`'s
 The cache is reached through two players that replace `video_player`'s own on
 each platform, `media_cache_video_player_android` and
 `media_cache_video_player_avfoundation`. They are `video_player_android` and
-`video_player_avfoundation` with the cache added, and versioned as the upstream
-release they are based on plus `+N`. Web and desktop are not supported.
+`video_player_avfoundation` with the cache added. Like this package, each is
+versioned as the upstream release it is based on plus `+N`: this package
+follows `video_player`, the players follow `video_player_android` and
+`video_player_avfoundation`. Web and desktop are not supported.
 
 ## Install
 
 ```yaml
 dependencies:
-  video_player: ^2.11.0
+  video_player: ^2.14.1
   media_cache: ^1.0.0
-  media_cache_video_player: ^1.0.0
+  media_cache_video_player: ^2.14.1
   media_cache_video_player_android: ^2.13.0
   media_cache_video_player_avfoundation: ^2.12.1
 ```

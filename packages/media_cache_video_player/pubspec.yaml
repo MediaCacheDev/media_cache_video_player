@@ -1,6 +1,6 @@
 name: media_cache_video_player
 description: Cache-backed video_player controllers for Flutter. Streams video through media-cache on Android (ExoPlayer) and iOS (AVPlayer), and works with any package built on video_player.
-version: 1.0.0
+version: 2.14.1+1
 homepage: https://mediacache.dev
 repository: https://github.com/MediaCacheDev/media_cache_video_player/tree/main/packages/media_cache_video_player
 issue_tracker: https://github.com/MediaCacheDev/media_cache_video_player/issues
@@ -21,7 +21,7 @@ dependencies:
   flutter:
     sdk: flutter
   media_cache: ^1.0.0
-  video_player: ^2.11.0
+  video_player: ^2.14.1
   video_player_platform_interface: ^6.6.0
 
 dev_dependencies:

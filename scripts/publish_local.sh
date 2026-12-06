@@ -35,4 +35,9 @@ for pkg in "$@"; do
   rm -f "$STORAGE_DIR/$pkg-"*.tar.gz
   echo "Publishing $pkg to $REGISTRY_URL"
   (cd "$dir" && PUB_HOSTED_URL="$REGISTRY_URL" flutter pub publish --force 2>&1 | tail -3)
+  # A republished version keeps its number, so pub would keep using the bytes
+  # it cached for it, and the lockfile's hash of them.
+  rm -rf "${PUB_CACHE:-$HOME/.pub-cache}/hosted/"localhost*"/$pkg-"*
+  rm -f "${PUB_CACHE:-$HOME/.pub-cache}/hosted-hashes/"localhost*"/$pkg-"*.sha256
 done
+rm -f "$ROOT/example/pubspec.lock"

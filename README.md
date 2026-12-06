@@ -13,7 +13,7 @@ already there. To use it in an app, see the
 
 | Package | What it is | Version |
 | :-- | :-- | :-- |
-| [`media_cache_video_player`](packages/media_cache_video_player) | `CachedVideoPlayerController`, in pure Dart | 1.0.0 |
+| [`media_cache_video_player`](packages/media_cache_video_player) | `CachedVideoPlayerController`, in pure Dart | 2.14.1+1 |
 | [`media_cache_video_player_android`](packages/media_cache_video_player_android) | `video_player_android`, with media-cache in ExoPlayer | 2.13.0+1 |
 | [`media_cache_video_player_avfoundation`](packages/media_cache_video_player_avfoundation) | `video_player_avfoundation`, with media-cache in AVPlayer | 2.12.1+1 |
 
@@ -23,9 +23,11 @@ clash with them, plus the cache integration. Each declares
 them instead of the official ones. Every controller still plays through them;
 only a `CachedVideoPlayerController` uses the cache.
 
-A player's version is the upstream release it is based on, plus `+N` for our
-releases on that base, so `2.13.0+1` is the first release based on
-`video_player_android` 2.13.0. The controller has its own version.
+Every package's version is the upstream release it is based on, plus `+N` for
+our releases on that base: `2.13.0+1` is the first release based on
+`video_player_android` 2.13.0. The controller's base is the `video_player`
+release it extends and is tested with, so an app on `video_player` 2.14 uses
+controller 2.14.x.
 
 The players need Flutter 3.44 or later, as the upstream releases they are
 based on do.
@@ -71,6 +73,7 @@ The `Makefile` is the interface:
 | `make get`, `make analyze`, `make test` | pub get, analysis and unit tests of every package |
 | `make pigeon` | regenerates the players' pigeon code, formatted as flutter/packages formats it |
 | `make publish-local` | publishes the packages to the local unpub registry |
+| `make publish-dry-run`, `make publish` | validates the packages for pub.dev, or publishes them there |
 | `make e2e-android`, `make e2e-ios` | the example app's integration tests on a device (`DEVICE=…`) |
 
 Each player pins pigeon to the version upstream used, so regenerated code
@@ -102,6 +105,15 @@ concurrent controllers and a failed download. The cache playback suite
 media-cache's Flutter tester app, which installs these packages from the
 local unpub (`make install-test-app-flutter` there publishes them from a
 checkout of this repo beside it). Run it after changing a player.
+
+### Publishing
+
+Releases are published to pub.dev from a maintainer's machine, after
+`media_cache` (published from media-cache): `make publish` uploads the
+controller, then the two players, and skips any version pub.dev already has.
+It needs `dart pub login` once, and refuses to run in CI or with uncommitted
+changes. `make publish-dry-run` validates the packages without uploading,
+resolving from the local unpub so it works before `media_cache` is released.
 
 ## Licence
 
