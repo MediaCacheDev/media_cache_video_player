@@ -120,6 +120,46 @@ void main() {
     await controller.dispose();
   });
 
+  // Scrolling quickly past HLS players disposes each one while ExoPlayer is
+  // still loading segments, which used to crash the app (issue #1).
+  testWidgets('HLS players disposed while loading leave the app running',
+      (WidgetTester tester) async {
+    final hls = Uri.parse('$_server/media/hls/master.m3u8');
+    for (var round = 0; round < 12; round++) {
+      final controllers = <CachedVideoPlayerController>[
+        for (var i = 0; i < 3; i++)
+          CachedVideoPlayerController.streaming(
+            cache,
+            hls,
+            getOptions: StreamingSessionOptions(cacheKey: 'scroll-$round-$i'),
+          ),
+      ];
+      if (round.isEven) {
+        // Gone before it has even initialised.
+        for (final c in controllers) {
+          c.initialize().ignore();
+        }
+      } else {
+        await Future.wait(controllers.map((c) => c.initialize()));
+        for (final c in controllers) {
+          await c.setVolume(0);
+          await c.play();
+        }
+      }
+      await Future<void>.delayed(Duration(milliseconds: 25 * round));
+      for (final c in controllers) {
+        await c.dispose();
+      }
+    }
+
+    final controller = CachedVideoPlayerController.streaming(cache, hls);
+    await controller.initialize();
+    await controller.setVolume(0);
+    await controller.play();
+    expect(await _waitFor(() => _playedPast(controller, 1)), isTrue);
+    await controller.dispose();
+  });
+
   testWidgets('a failed download errors the controller', (WidgetTester tester) async {
     final controller = CachedVideoPlayerController.download(
       cache,

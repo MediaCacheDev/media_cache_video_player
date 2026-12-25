@@ -337,10 +337,12 @@ constructor(
   open fun dispose() {
     isDisposed = true
     mainHandler.removeCallbacksAndMessages(null)
-    disposeHandler?.invoke()
     exoPlayerEventListener?.dispose()
     exoPlayerEventListener = null
+    // Release the player before the dispose handler closes the asset's cache
+    // data sources, so ExoPlayer starts no new load against a closed one.
     exoPlayer.release()
+    disposeHandler?.invoke()
   }
 
   private companion object {

@@ -80,8 +80,10 @@ internal class CacheVideoAsset(
     return ProgressiveMediaSource.Factory(factory)
   }
 
+  // Called after ExoPlayer.release(), whose loader threads may still be inside
+  // one of these factories; media-cache makes closing under them safe.
   override fun release() {
-    dataSourceFactory?.destroyBackgroundSession()
+    dataSourceFactory?.close()
     dataSourceFactory = null
     memberDataSourceFactory?.close()
     memberDataSourceFactory = null
