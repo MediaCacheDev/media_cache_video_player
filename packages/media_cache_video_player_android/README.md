@@ -25,7 +25,7 @@ with one addition: a `CachedVideoPlayerController` plays through its
 controller plays exactly as it would with `video_player_android`.
 
 The version is the `video_player_android` release it is based on, plus `+N` for
-our releases on that base: 2.13.0+1 is based on 2.13.0.
+our releases on that base: 2.13.0+1 and 2.13.0+2 are both based on 2.13.0.
 
 ## Usage
 

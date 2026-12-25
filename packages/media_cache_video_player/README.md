@@ -54,9 +54,9 @@ follows `video_player`, the players follow `video_player_android` and
 ```yaml
 dependencies:
   video_player: ^2.14.1
-  media_cache: ^1.0.0
+  media_cache: ^1.0.1
   media_cache_video_player: ^2.14.1
-  media_cache_video_player_android: ^2.13.0
+  media_cache_video_player_android: ^2.13.0+2
   media_cache_video_player_avfoundation: ^2.12.1
 ```
 

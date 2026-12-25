@@ -10,9 +10,10 @@
 #   make e2e-android    integration tests on a running Android emulator (DEVICE=…)
 #   make e2e-ios        integration tests on a booted iOS simulator (DEVICE=…)
 #
-# Until media_cache 1.0.0 is on pub.dev, packages resolve from the local unpub
-# registry that media-cache runs (`make unpub-start publish-local-pub` there),
-# which also proxies pub.dev. Point PUB_REGISTRY at pub.dev once it's released.
+# Packages resolve from the local unpub registry that media-cache runs
+# (`make unpub-start publish-local-pub` there), which also proxies pub.dev, so
+# they can be tested against an unreleased media_cache. PUB_REGISTRY=https://pub.dev
+# resolves from pub.dev instead; `make publish` always publishes to pub.dev.
 
 PUB_REGISTRY ?= http://localhost:4000
 MEDIA_CACHE ?= $(HOME)/code/media-cache

@@ -14,7 +14,7 @@ already there. To use it in an app, see the
 | Package | What it is | Version |
 | :-- | :-- | :-- |
 | [`media_cache_video_player`](packages/media_cache_video_player) | `CachedVideoPlayerController`, in pure Dart | 2.14.1+1 |
-| [`media_cache_video_player_android`](packages/media_cache_video_player_android) | `video_player_android`, with media-cache in ExoPlayer | 2.13.0+1 |
+| [`media_cache_video_player_android`](packages/media_cache_video_player_android) | `video_player_android`, with media-cache in ExoPlayer | 2.13.0+2 |
 | [`media_cache_video_player_avfoundation`](packages/media_cache_video_player_avfoundation) | `video_player_avfoundation`, with media-cache in AVPlayer | 2.12.1+1 |
 
 The two players are the official implementations, renamed so they can't
@@ -81,9 +81,9 @@ differs from upstream's only where `pigeons/` does. `make pigeon` downloads
 ktfmt 0.46 (about 66 MB) into `.tools/` the first time, to format Kotlin.
 
 The packages and the example resolve dependencies from a registry, as a
-user's app does, never from source. Until media-cache 1.0.0 is on pub.dev,
-that is the local registries of the [media-cache](https://github.com/MediaCacheDev/media-cache)
-repo:
+user's app does, never from source: the local registries of the
+[media-cache](https://github.com/MediaCacheDev/media-cache) repo, so they can be
+tested against a media-cache release before it is published:
 
 - `make unpub-start publish-local-pub` in media-cache serves `media_cache` at
   `localhost:4000`, where `make publish-local` here publishes these packages;
